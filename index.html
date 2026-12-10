@@ -337,9 +337,17 @@
     }, 2500);
   }
   let muted = false;
+  // Her açılışta en baştan başla (tarayıcı eski kaydırma yerini hatırlamasın)
+  history.scrollRestoration = 'manual';
+  const toTop = () => scrollTo({ top: 0, behavior: 'instant' });
+  toTop();
+  addEventListener('load', toTop);
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   document.getElementById('sound-ok').addEventListener('click', () => {
     soundPopup.classList.remove('show');
     muted = false;
+    toTop();
+    audio.currentTime = 0;
     setMusic(true);
   });
   document.getElementById('sound-skip').addEventListener('click', () => {
@@ -372,6 +380,7 @@
   const intro = document.getElementById('intro');
   const envelope = document.getElementById('envelope');
   envelope.addEventListener('click', () => {
+    toTop();
     envelope.classList.add('open');
     if (!muted) setMusic(true);
     setTimeout(() => { intro.classList.add('gone'); typeText(); }, 700);
