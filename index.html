@@ -263,7 +263,7 @@
   <section class="question">
     <div id="ask" class="reveal">
       <h2 class="script">Küçük bir sorum var…</h2>
-      <p id="quip" aria-live="polite">Benimle bir kahve içmeye gelir misin? ☕</p>
+      <p id="quip" aria-live="polite">Cumartesi benimle bir kahve içmeye gelir misin? ☕</p>
       <div class="buttons">
         <button class="choice" id="yes">Evet 💖</button>
         <button class="choice" id="no">Hayır</button>
@@ -271,7 +271,7 @@
     </div>
     <div id="answer">
       <h2 class="script">Doğru cevap! 🥰</h2>
-      <p>Hangi gün bir kahvelik vaktin var?</p>
+      <p>Cumartesi kahvedeyiz. Saat kaçta uygunsun?</p>
       <div class="days" id="days"></div>
       <div id="final" hidden>
         <p>Bunu bana DM'den at, I'll handle the rest:</p>
@@ -496,19 +496,16 @@ async function airlift() {
     for (let i = 0; i < 70; i++) setTimeout(() => spawn(['💖', '💗', '💕', '☕', '🥰']), i * 40);
   });
 
-  // Gün seçimi
-  for (let i = 1; i <= 7; i++) {
-    const d = new Date(); d.setDate(d.getDate() + i);
-    const name = d.toLocaleDateString('tr-TR', { weekday: 'long' });
-    const date = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
-    const b = document.createElement('button'), s = document.createElement('small');
+  // Saat seçimi (gün sabit: cumartesi)
+  const DAY = '12 Aralık Cumartesi';
+  for (const [name, time] of [['Öğlen', '13:00'], ['Öğleden sonra', '16:00'], ['Akşam', '19:00']]) {
+    const b = document.createElement('button'), t = document.createElement('small');
     b.className = 'day'; b.textContent = name;
-    b.disabled = d.getDay() === 4;
-    s.textContent = b.disabled ? 'iştesin, biliyorum' : date;
-    b.append(s);
+    t.textContent = time;
+    b.append(t);
     b.onclick = () => {
       document.querySelectorAll('.day').forEach(c => c.classList.toggle('on', c === b));
-      $('msg').textContent = `${date} ${name} kahveye varım ☕`;
+      $('msg').textContent = `${DAY} saat ${time}, kahveye varım ☕`;
       $('copy').textContent = 'Mesajı kopyala';
       $('final').hidden = false;
       $('final').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
